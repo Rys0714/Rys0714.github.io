@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<style>
+  body { margin:0; font:16px/1.5 system-ui,sans-serif; }
+  #calibration { position:fixed; inset:0; background:#fff; color:#24302e; }
+  #guide { position:absolute; top:25%; left:5%; right:5%; text-align:center; pointer-events:none; }
+  #guide p { margin:.25em; }
+  [hidden] { display:none !important; }
+  html.match-tracking { opacity:0; }
+  #preview-window { position:absolute; left:30%; top:70%; transform:translate(-50%,-50%); width:min(208px,32vw,30vh); aspect-ratio:4/3; overflow:hidden; border-radius:8px; background:#26312e; box-shadow:0 0 0 1px #707a75; pointer-events:none; }
+  #camera-preview { display:block; width:100%; height:100%; object-fit:cover; transform:scaleX(-1); }
+  #face-hint { position:absolute; inset:auto 0 0; margin:0; padding:3px; font-size:clamp(12px,2.5vw,15px); text-align:center; color:white; background:#16221edb; }
+  #calibration[data-stage="positioning"] { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+  #calibration[data-stage="positioning"] #preview-window { position:relative; left:auto; top:auto; transform:none; width:min(260px,65vw,45vh); }
+  #position-controls { text-align:center; }
+  #position-controls p { margin:0 0 10px; }
+  button { --base:#334990; --hover:#41599f; --pressed:#25366e; background:var(--base); color:#fff; border:2px solid transparent; border-radius:3px; font:inherit; cursor:pointer; }
+  button:hover:enabled { background:var(--hover); }
+  button:active:enabled { background:var(--pressed); }
+  button:focus-visible { outline:2px solid #334990; outline-offset:2px; }
+  button:disabled { background:#657298; cursor:default; }
+  #start-calibration { padding:6px 18px; }
+  #leave { --base:#5269a7; --hover:#6075ae; --pressed:#425990; position:absolute; top:1%; right:1%; }
+  .point { position:absolute; transform:translate(-50%,-50%); width:38px; height:38px; padding:0; border-radius:50%; }
+  .point[data-complete] { background:#e4e8f2; border-color:#334990; color:#334990; opacity:1; }
+</style>
+<script defer src="vendor/webgazer.js"></script>
+<script defer src="camera.js"></script></head>
+<body><main id="calibration" hidden>
+  <div id="preview-window" hidden>
+    <video id="camera-preview" autoplay muted playsinline></video>
+    <p id="face-hint" role="status" data-text="move_face"></p>
+  </div>
+  <section id="position-controls" hidden><p data-text="position"></p>
+    <button type="button" id="start-calibration" data-text="start"></button></section>
+  <section id="guide" hidden><p data-text="guide"></p>
+  <p id="progress" aria-live="polite"></p></section>
+  <button id="leave" type="button" data-text="leave"></button>
+</main></body></html>
